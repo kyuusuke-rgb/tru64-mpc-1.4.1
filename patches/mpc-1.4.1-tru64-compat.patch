@@ -1,0 +1,72 @@
+*** src/radius.c.orig	Mon Dec  7 10:35:13 2026
+--- src/radius.c	Mon Dec  7 10:35:58 2026
+***************
+*** 411,417 ****
+     else if (mpcr_zero_p (r))
+        fprintf (f, "[0]");
+     else {
+!       fprintf (f, "[%" PRIi64 " %" PRIi64 "]", MPCR_MANT (r), MPCR_EXP (r));
+     }
+  }
+  
+--- 411,417 ----
+     else if (mpcr_zero_p (r))
+        fprintf (f, "[0]");
+     else {
+!  fprintf (f, "[%ld %ld]", (long) MPCR_MANT (r), (long) MPCR_EXP (r));
+     }
+  }
+  
+*** tests/tradius.c.orig	Mon Dec  7 10:38:59 2026
+--- tests/tradius.c	Mon Dec  7 10:38:59 2026
+***************
+*** 34,40 ****
+        N = n << 30;
+        s = sqrt_int64 (n);
+        if (s * s < N || (s-1) * (s-1) >= N) {
+!          printf ("n %" PRIi64 ", N %" PRIi64 ", s %" PRIi64 "\n", n, N, s);
+           return 1;
+        }
+     }
+--- 34,40 ----
+        N = n << 30;
+        s = sqrt_int64 (n);
+        if (s * s < N || (s-1) * (s-1) >= N) {
+!  printf ("n %ld, N %ld, s %ld\n", (long) n, (long) N, (long) s);
+           return 1;
+        }
+     }
+*** tests/tdiv.c.orig	Mon Dec  7 10:45:21 2026
+--- tests/tdiv.c	Mon Dec  7 10:45:26 2026
+***************
+*** 19,24 ****
+--- 19,30 ----
+  */
+  
+  #include <math.h>
++ #ifndef NAN
++ #define NAN (__builtin_nan(""))
++ #endif
++ #ifndef INFINITY
++ #define INFINITY (__builtin_inf())
++ #endif
+  #include <stdlib.h>
+  #include "mpc-tests.h"
+  
+*** tests/tfr_div.c.orig	Mon Dec  7 10:47:12 2026
+--- tests/tfr_div.c	Mon Dec  7 10:47:24 2026
+***************
+*** 19,24 ****
+--- 19,30 ----
+  */
+  
+  #include <math.h>
++ #ifndef NAN
++ #define NAN (__builtin_nan(""))
++ #endif
++ #ifndef INFINITY
++ #define INFINITY (__builtin_inf())
++ #endif
+  
+  #include "mpc-tests.h"
+  
