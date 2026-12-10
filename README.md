@@ -239,3 +239,86 @@ library for native software development on Tru64 UNIX / Alpha.
 Together with GMP 6.3.0 and MPFR 4.2.2, it provides a modern numerical
 library foundation for building additional software while preserving
 the historical Tru64 UNIX environment.
+## Additional Build: ES40 / Alpha EV67
+
+GNU MPC 1.4.1 was also successfully built and validated
+on Tru64 UNIX V5.1B running under the ES40 emulator.
+
+### Validated Environment
+
+- ES40 Emulator 0.95
+- Alpha EV67 configuration
+- Tru64 UNIX V5.1B
+- GCC 4.9.4
+- GMP 6.3.0
+- MPFR 4.2.2
+- MPC 1.4.1
+
+Compiler flags:
+
+`-O2 -mcpu=ev67 -mieee -ffloat-store`
+
+The same Tru64 compatibility patch used for the
+physical EV56 build was applied.
+
+### Test Results
+
+The complete MPC 1.4.1 test suite passed:
+
+```text
+TOTAL: 75
+PASS: 75
+SKIP: 0
+FAIL: 0
+ERROR: 0
+```
+
+### Installation
+
+The EV67 build was installed under:
+
+`/usr/local/mpc141`
+
+Dependencies:
+
+- GMP 6.3.0: `/usr/local/gmp630`
+- MPFR 4.2.2: `/usr/local/mpfr422`
+
+### Portable Package
+
+`mpc-1.4.1-tru64-alphaev67-portable.tar.gz`
+
+Includes development headers, static and shared
+libraries, and upstream license documentation.
+
+GMP and MPFR are required separately.
+
+### Build Archive
+
+`mpc-1.4.1-tru64-alphaev67-build-PASS.tar.gz`
+
+Preserves the validated source and build tree.
+
+### SHA256
+
+See the release assets and accompanying
+`mpc-1.4.1-tru64-alphaev67-SHA256SUMS` file.
+
+### ES40 Floating-Point Accuracy
+
+The build was validated on ES40 0.95 after the
+IEEE floating-point emulation fixes, including
+commit `500c722a3`.
+
+The associated MPFR 4.2.2 dependency also passed
+its test suite with 195 PASS, 3 SKIP, and 0 FAIL.
+
+### Acknowledgements
+
+Special thanks to the ES40 Emulator developers
+for their work improving IEEE floating-point
+emulation accuracy.
+
+These fixes helped establish a fully tested modern
+GMP/MPFR/MPC numerical library stack on Tru64 UNIX
+running under ES40.
